@@ -1,0 +1,10 @@
+.counterText{
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.btnContainer{
+    display:flex;
+    gap:8px;
+}
