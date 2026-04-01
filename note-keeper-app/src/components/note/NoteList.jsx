@@ -1,25 +1,23 @@
-import NoteItem from "./NoteItem";
-// import {dummyNotes} from '../../data/dummy-notes';
-import  sleepingImage from '../..assests/images/sleeping.png';
-
+import NoteItem from './NoteItem';
+import sleepingImage from '../../assets/images/sleeping.png';
 export default function NoteList(props) {
-  return props.notes.length == 0 ?
-  <div className="empty-icon-container">
-    <img src={sleepingImage} alt="empty-icon" classname="empty-icon"/>
-    <p>No not kep yet</p>
-    </div>: <ul>
-      {Props.notes.map((note) => {
-        return(
-
-        )
-    </ul>
-  return (
-    <NoteItem
-            key={note.id}
-            title={node.title}
-            content={note.content}
-            onDelete={() => Props.onDelete(note.id)}
-          />
+  return props.notes.length === 0 ? (
+    <div className="empty-icon-container">
+      <img src={sleepingImage} alt="empty-icon" className="empty-icon" />
+      <p>No note kept yet!</p>
+    </div>
+  ) : (
     <ul>
+      {props.notes.map((note) => {
+        return (
+          <NoteItem
+            key={note.id}
+            title={note.title}
+            content={note.content}
+            onDeleteNote={() => props.onDeleteNote(note.id)}
+          />
+        );
+      })}
+    </ul>
   );
 }
